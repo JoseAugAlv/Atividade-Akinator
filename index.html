@@ -1,0 +1,253 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="imagens/icone.ico">
+    <title>Akinator</title>
+    <style>
+        * {
+            margin: 0 auto;
+        }
+        body {
+            background: url(imagens/fundo_akinaitor.jpg) repeat-y;
+            background-size: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+        }
+        #container {
+            background-color: rgba(0, 0, 0, .3);
+            width: 100%;
+            height: 720px;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative;
+        }
+        #logo {
+            width: 400px; 
+            margin-bottom: 20px; 
+            position: relative;
+            top: 15px;
+        }       
+        #akinator {
+            position: relative;
+            top: -5%;
+            display: inline-block;
+        }      
+        #per_posicao {
+            transform: scaleX(-1);
+            position: relative;
+            left: 9%;
+        }
+        .caixafala {
+            position: absolute;
+            width: 170px;
+            background: rgb(188, 223, 233);
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 2px 2px 10px rgba(51, 116, 214, 0.2);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 18px;
+        }
+        .caixafala.direita::after {
+            content: "";
+            position: absolute;
+            right: -30px; 
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent transparent transparent rgb(188, 223, 233);
+        }
+        .caixafala.esquerda::after {
+            content: "";
+            position: absolute;
+            left: -30px; 
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent rgb(188, 223, 233) transparent transparent;
+        } 
+        #caixa1 {
+            left: -15%; 
+            top: 15%;
+        }
+        #caixa2 {
+            left: 75%;
+            top: 28%;
+        }
+        #adivinhacao{
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            width: 450px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            top: -24px;
+            padding: 10px;
+        }
+        #caixatexto{
+            width: 100%;
+            height: 70px;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+        .botao{
+            border-radius: 13px;
+            font-size: 20px;
+            background-color: black;
+        }
+        #enviar{
+            background-color: rgba(5, 5, 150, 1);
+            color: wheat;
+            position: absolute;
+            left: 3%;
+            top: 47%;
+            width: 220px;
+            height: 60px;
+        }
+        #desistir{
+            background-color: rgb(222, 3, 3);
+            color: wheat;
+            position: absolute;
+            left: 51%;
+            top: 47%;
+            width: 220px;
+            height: 60px;
+        }
+        #dica{
+            background-color: rgb(210, 210, 14);
+            color: black;
+            font-size: 15px;
+            width: 100px;
+            height: 30px;
+            border-radius: 10px;
+            position: absolute;
+            top: 82%;
+        }
+        #enviar:hover{
+            background-color: rgba(2, 2, 100, 1);
+        }
+        #desistir:hover{
+            background-color:  rgb(148, 3, 3);
+        }
+        #dica:hover{
+            background-color:  rgb(174, 174, 15);
+        }
+        #secreto {
+            background-color: rgba(0, 0, 0, 1);
+            width: 120px;
+            height: 100px;
+            position: absolute;
+            top: 15px;
+            left: 70%; 
+            text-decoration: none;
+            opacity: 0; 
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+    <button id="secreto" onclick="secreto()"></button>
+        <div id="logo">
+            <img src="imagens/logo.png" alt="" width="400px">
+        </div>
+        <div id="akinator">
+            <img id="per_posicao" src="imagens/initial_pose_akinaiotr.png" alt="Akinator" width="400px">
+            <div id="caixa1" class="caixafala direita">
+                <p>Olá, eu sou o Akinator</p>
+            </div>
+            <div id="caixa2" class="caixafala esquerda">
+                <p>Consegue adivinhar o número que estou pensando?</p>
+            </div>
+            <div id="adivinhacao">
+                <input id="caixatexto" type="text" name="caixa de texto" placeholder="Digite um número"><br/>
+                <button class="botao" id="enviar" onclick="enviar()">Consigo!</button>
+                <button id="desistir" class="botao" onclick="desistir()">Desisto :/ </button>
+                <button id="dica" class="botao" onclick="dica()">Dica</button>
+            </div> 
+        </div>
+    </div>
+        <script>
+            var numeroPensado = Math.floor(Math.random() * 10) + 1;
+
+            console.log("O número sorteado é: " + numeroPensado);
+
+            function atualizarPagina() {
+                location.reload();
+            }
+
+            function enviar() {
+                var numeroUsuario = document.getElementById('caixatexto').value;
+
+                if (isNaN(numeroUsuario)) {
+                    alert("Digite um número válido.");
+                    document.getElementById('per_posicao').src = "imagens/triste.png";
+                    document.getElementById('caixa1').innerHTML = "Digite um número válido!";
+                    document.getElementById('caixa2').innerHTML = "Por enquanto só consigo adivinhar números :(";
+                    document.getElementById('caixatexto').value = '';
+                    return; 
+                }
+                if (numeroUsuario == "") {
+                    alert("Digite algum número");
+                    document.getElementById('per_posicao').src = "imagens/triste.png";
+                    document.getElementById('caixa1').innerHTML = "Digite qualquer número";
+                    document.getElementById('caixa2').innerHTML = "A caixa de texto não pode estar em braco!";
+                    document.getElementById('caixatexto').value = ''; 
+                    return; 
+                }
+
+                if (numeroPensado == numeroUsuario) {
+                    document.getElementById('per_posicao').src = "imagens/certo.png";
+                    document.getElementById('caixa1').innerHTML = "Você acertou!";
+                    document.getElementById('caixa2').innerHTML = "Parabéns! Aperte F5 para jogar novamente";
+                    document.getElementById('caixatexto').disabled = true; 
+                    document.getElementById('desistir').disabled = true; 
+                    document.getElementById('dica').disabled = true;
+                    document.getElementById('enviar').innerHTML = "Recarregar página";
+                    document.getElementById('enviar').addEventListener('click', atualizarPagina); 
+                } else {
+                    document.getElementById('per_posicao').src = "imagens/errado.png";
+                    document.getElementById('caixa1').innerHTML = "Você errou!";
+                    document.getElementById('caixa2').innerHTML = "Tente novamente!";
+                    document.getElementById('enviar').innerHTML = "Tentar novamente"; 
+                    document.getElementById('caixatexto').value = '';
+                }
+            }
+
+            function desistir() {
+                document.getElementById('per_posicao').src = "imagens/triste.png";
+                document.getElementById('caixa1').innerHTML = "Você desistiu!";
+                document.getElementById('caixa2').innerHTML = "Aperte F5 para jogar novamente";
+                document.getElementById('caixatexto').disabled = true;
+                document.getElementById('enviar').disabled = true;
+                document.getElementById('desistir').disabled = true;
+                document.getElementById('dica').disabled = true;
+                document.getElementById('dica').innerHTML = ":(";
+                document.getElementById('desistir').innerHTML = ":(";
+                document.getElementById('enviar').innerHTML = ":(";
+            }
+
+            function dica() {
+                document.getElementById('per_posicao').src = "imagens/dica.png";
+                document.getElementById('caixa1').innerHTML = "Você quer uma dica?";
+                document.getElementById('caixa2').innerHTML = "Bom, é um número entre 0 e 10, boa sorte!";
+            }
+
+            function secreto() {
+                document.getElementById('per_posicao').src = "imagens/dica.png";
+                document.getElementById('caixa1').innerHTML = "Você achou o botão secreto!";
+                document.getElementById('caixa2').innerHTML = "O número certo é: " + numeroPensado;
+            }
+        </script>
+    </div>
+</body>
+</html
